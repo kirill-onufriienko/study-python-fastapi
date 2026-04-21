@@ -1,0 +1,462 @@
+{
+  "info": {
+    "_postman_id": "25a6841e-5ccb-436f-9a59-6a412ef8312c",
+    "name": "Fast API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54081265",
+    "_collection_link": "https://go.postman.co/collection/54081265-25a6841e-5ccb-436f-9a59-6a412ef8312c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"newuser@gmail.com\",\r\n  \"password\": \"111\",\r\n  \"is_active\": true,\r\n  \"is_superuser\": false,\r\n  \"is_verified\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/register",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "newuser@gmail.com",
+                  "type": "text",
+                  "uuid": "6ba1e888-ba05-4604-a03b-d57c61b0e22f"
+                },
+                {
+                  "key": "password",
+                  "value": "111",
+                  "type": "text",
+                  "uuid": "99682c0c-ad28-4b54-8750-0b8cea8a1a86"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/auth/jwt/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "jwt",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MTMyMTU2OS0zNjBmLTRhMTAtYmIxNi02OWVlOTNmYmMxODEiLCJhdWQiOlsiZmFzdGFwaS11c2VyczphdXRoIl0sImV4cCI6MTc3NjgwODI3NX0.uZy0yVQt0UKCvfYn8hTwFtP-vZhN40bg6Tp68YvIl4Y",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"liza@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/forgot-password",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MTMyMTU2OS0zNjBmLTRhMTAtYmIxNi02OWVlOTNmYmMxODEiLCJhdWQiOlsiZmFzdGFwaS11c2VyczphdXRoIl0sImV4cCI6MTc3NjgwODI3NX0.uZy0yVQt0UKCvfYn8hTwFtP-vZhN40bg6Tp68YvIl4Y",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDIxYTEwNS03MWVjLTQwYmYtYWMzNi1kNGNlNzc3NzYxYTUiLCJwYXNzd29yZF9mZ3B0IjoiJGFyZ29uMmlkJHY9MTkkbT02NTUzNix0PTMscD00JHhvL2gzSklJTm1aRWhPQzNIQVJ2MVEkdUVadUVQVnFVeUpXU3dtNS9CTHFDZ3BFSXdJelRqNVNYVlUxYytaOFVONCIsImF1ZCI6ImZhc3RhcGktdXNlcnM6cmVzZXQiLCJleHAiOjE3NzY4MDg2Njl9.Rqo8mh7c8OZPKY8xswiqK8miX-qi1-4N4IeT62cb_iI\",\r\n  \"password\": \"222\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/reset-password",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"liza@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/request-verify-token",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "request-verify-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "22nrfQI94V-w1fAkk9R-JHc5sCqR46gxB5rDivjFAwY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/jwt/logout",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "jwt",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "Delete user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MTMyMTU2OS0zNjBmLTRhMTAtYmIxNi02OWVlOTNmYmMxODEiLCJhdWQiOlsiZmFzdGFwaS11c2VyczphdXRoIl0sImV4cCI6MTc3NjgwODI3NX0.uZy0yVQt0UKCvfYn8hTwFtP-vZhN40bg6Tp68YvIl4Y",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "tester_1@gmail.com",
+                  "type": "text",
+                  "uuid": "6ba1e888-ba05-4604-a03b-d57c61b0e22f"
+                },
+                {
+                  "key": "password",
+                  "value": "111",
+                  "type": "text",
+                  "uuid": "99682c0c-ad28-4b54-8750-0b8cea8a1a86"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/users/9dbc789e-6863-49c4-bdd2-32bd3bce8f21",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "users",
+                "9dbc789e-6863-49c4-bdd2-32bd3bce8f21"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get my profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "22nrfQI94V-w1fAkk9R-JHc5sCqR46gxB5rDivjFAwY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/users/me",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update my profile",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDIxYTEwNS03MWVjLTQwYmYtYWMzNi1kNGNlNzc3NzYxYTUiLCJhdWQiOlsiZmFzdGFwaS11c2VyczphdXRoIl0sImV4cCI6MTc3NjgwOTEwM30.jry6BuGvN5krY0T6X05VRCcoBbFd-l3XgGI3MV5ht5s",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\"{\\\"password\\\": \\\"2001\\\"}\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/users/me",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update any user(Only superusers)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MTMyMTU2OS0zNjBmLTRhMTAtYmIxNi02OWVlOTNmYmMxODEiLCJhdWQiOlsiZmFzdGFwaS11c2VyczphdXRoIl0sImV4cCI6MTc3NjgwOTMxMH0.SLjs45LfxkCLN-YbAUxGnXzkuMHEephQh7NfWA-gpkg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"is_superuser\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/users/f021a105-71ec-40bf-ac36-d4ce777761a5",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "users",
+                "f021a105-71ec-40bf-ac36-d4ce777761a5"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "File",
+      "item": [
+        {
+          "name": "Flip file",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "2j6G6-P5APFAI-uvvZTzOSP9hUIbjew6tQ9AXQ7eRHE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "ce0c0f4c-bb3d-4150-8113-0d98a0be9495",
+                  "src": "/C:/Users/kirill o/Desktop/images.jpg"
+                },
+                {
+                  "key": "flip",
+                  "value": "vertical",
+                  "type": "text",
+                  "uuid": "88db9b18-8607-4d92-9b3d-a7aa61043c4c"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/files/upload/",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "files",
+                "upload",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Grayscale file",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url",
+      "value": ""
+    }
+  ]
+}
